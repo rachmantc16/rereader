@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReReader</title>
+  <meta name="description" content="A keyboard-first RSS reader in the spirit of Google Reader.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Storage unavailability notice (shown only when localStorage is blocked) -->
+    <div id="storage-banner" hidden role="alert" aria-live="polite">
+      <span>Your browser does not support persistent storage. Read and starred states will be lost on refresh.</span>
+      <button id="storage-banner-dismiss" type="button" aria-label="Dismiss notice">Dismiss</button>
+    </div>
+
+    <!-- App header -->
+    <header id="app-header" role="banner">
+      <span class="app-logo">ReReader</span>
+      <span class="app-tagline">A resurrection of Google Reader</span>
+    </header>
+
+    <!-- Three-pane main layout -->
+    <div id="main-layout" role="main">
+
+      <!-- Left pane: Feed list -->
+      <nav id="feed-list" aria-label="Feed list">
+        <div id="feed-list-header">
+          <span class="pane-label">Feeds</span>
+          <div class="opml-import-row">
+            <button id="opml-btn" type="button" title="Import an OPML file to add feeds">
+              + Import OPML
+            </button>
+            <input
+              id="opml-input"
+              type="file"
+              accept=".opml,.xml"
+              aria-label="Choose OPML file"
+              tabindex="-1"
+            >
+          </div>
+          <div id="opml-status" class="opml-status" hidden aria-live="polite"></div>
+        </div>
+        <div id="feed-list-scroll">
+          <ul
+            id="feed-list-items"
+            role="listbox"
+            aria-label="Subscribed feeds"
+            aria-multiselectable="false"
+          ></ul>
+        </div>
+      </nav>
+
+      <!-- Centre pane: Article list -->
+      <section id="article-list" aria-label="Article list">
+        <div id="article-list-top">
+          <input
+            id="search-box"
+            type="search"
+            placeholder="Search articles…"
+            maxlength="201"
+            aria-label="Search articles"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <span id="search-limit-msg" hidden role="status" aria-live="polite">
+            Search limit reached (200 characters)
+          </span>
+        </div>
+        <div id="article-list-header" aria-label="Article list actions"></div>
+        <div id="article-list-scroll">
+          <ul
+            id="article-list-items"
+            role="listbox"
+            aria-label="Articles"
+            aria-multiselectable="false"
+          >
+            <li class="empty-state">Select a feed to see its articles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right pane: Reading pane -->
+      <main id="reading-pane" aria-label="Reading pane">
+        <div id="reading-pane-content">
+          <p class="empty-state">Select an article to read it.</p>
+        </div>
+      </main>
+
+    </div><!-- /#main-layout -->
+
+  </div><!-- /#app -->
+
+  <!-- Help overlay (hidden by default) -->
+  <div
+    id="help-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Keyboard shortcuts"
+    hidden
+    tabindex="-1"
+  >
+    <div class="help-panel">
+      <h2>
+        Keyboard Shortcuts
+        <button id="help-close" type="button" aria-label="Close help overlay" title="Close (Esc)">×</button>
+      </h2>
+      <table class="help-shortcuts" aria-label="Shortcut reference">
+        <tbody>
+          <tr>
+            <td class="help-key"><kbd>j</kbd></td>
+            <td class="help-desc">Move to next article in list</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>k</kbd></td>
+            <td class="help-desc">Move to previous article in list</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>o</kbd> / <kbd>Enter</kbd></td>
+            <td class="help-desc">Open selected article in reading pane</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>s</kbd></td>
+            <td class="help-desc">Toggle star on selected article</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>m</kbd></td>
+            <td class="help-desc">Toggle read/unread on selected article</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>r</kbd></td>
+            <td class="help-desc">Reset demo data and clear all state</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>/</kbd></td>
+            <td class="help-desc">Focus the search box</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>Esc</kbd></td>
+            <td class="help-desc">Clear search or close this overlay</td>
+          </tr>
+          <tr>
+            <td class="help-key"><kbd>?</kbd></td>
+            <td class="help-desc">Toggle this keyboard shortcut overlay</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="help-footer">Press <kbd>?</kbd> or <kbd>Esc</kbd> to close</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
