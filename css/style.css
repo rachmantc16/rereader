@@ -442,6 +442,7 @@ mark {
 }
 
 /* ─── Storage banner ─────────────────────────────────────────────────────────── */
+#storage-banner[hidden] { display: none; }
 #storage-banner {
   background: hsl(25, 60%, 15%);
   border-bottom: 1px solid var(--accent-dim);

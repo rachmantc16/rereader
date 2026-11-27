@@ -89,7 +89,7 @@ function handleOPMLImport(file) {
       newFeeds.forEach(f => _currentFeeds.push(f));
 
       if (newFeeds.length > 0) {
-        ui.appendFeeds(newFeeds);
+        ui.renderFeedList(_currentFeeds);
       }
 
       let msg = `Added ${actualAdded} feed(s).`;
